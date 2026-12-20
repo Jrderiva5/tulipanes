@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Un campo de tulipanes 🌷</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+/* ESCENA */
+.scene {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 4s ease;
+    background: linear-gradient(
+        to bottom,
+        #090b20 0%,
+        #292044 38%,
+        #a34f54 68%,
+        #e69a52 100%
+    );
+}
+
+.scene.show {
+    opacity: 1;
+}
+
+/* LUZ DORADA */
+.sunlight {
+    position: absolute;
+    width: 70vw;
+    height: 70vw;
+    max-width: 800px;
+    max-height: 800px;
+    left: 50%;
+    top: 35%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(255,218,112,.45),
+        rgba(255,174,77,.12) 40%,
+        transparent 70%
+    );
+    filter: blur(15px);
+}
+
+/* MONTAÑAS */
+.hill {
+    position: absolute;
+    bottom: 22%;
+    width: 120%;
+    left: -10%;
+    height: 35%;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill.one {
+    background: linear-gradient(#4c354d, #25213a);
+    transform: rotate(-5deg);
+}
+
+.hill.two {
+    bottom: 15%;
+    background: linear-gradient(#3b3340, #172b2c);
+    transform: rotate(5deg);
+    opacity: .9;
+}
+
+/* CAMPO */
+.field {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 43%;
+    background: linear-gradient(
+        to bottom,
+        #344a2b,
+        #182e1c 65%,
+        #0a1b12
+    );
+    overflow: hidden;
+}
+
+/* TULIPANES */
+.tulip {
+    position: absolute;
+    bottom: 0;
+    width: 45px;
+    height: 150px;
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite alternate;
+}
+
+.stem {
+    position: absolute;
+    width: 5px;
+    height: 95px;
+    bottom: 0;
+    left: 20px;
+    border-radius: 5px;
+    background: linear-gradient(to right, #31552a, #80a34c);
+}
+
+.leaf {
+    position: absolute;
+    width: 30px;
+    height: 13px;
+    bottom: 38px;
+    left: 17px;
+    background: linear-gradient(135deg, #8aa94b, #31572a);
+    border-radius: 100% 0 100% 0;
+    transform: rotate(-28deg);
+}
+
+.leaf.right {
+    left: -4px;
+    bottom: 58px;
+    transform: rotate(205deg);
+}
+
+.flower {
+    position: absolute;
+    width: 40px;
+    height: 42px;
+    left: 3px;
+    bottom: 88px;
+    filter: drop-shadow(0 0 8px rgba(255,220,70,.65));
+}
+
+.petal {
+    position: absolute;
+    width: 17px;
+    height: 34px;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        #fff5a0,
+        #ffdb28 45%,
+        #e99a00
+    );
+    border-radius: 80% 80% 45% 45%;
+}
+
+.petal.left {
+    left: 2px;
+    transform: rotate(-24deg);
+}
+
+.petal.center {
+    left: 12px;
+    height: 40px;
+    z-index: 2;
+}
+
+.petal.right {
+    right: 0;
+    transform: rotate(24deg);
+}
+
+@keyframes sway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+/* DESTELLOS */
+.sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff6b0;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 3px rgba(255,225,120,.8);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        opacity: .15;
+        transform: scale(.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* BOTÓN */
+#start-button {
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 16px 30px;
+    border: 1px solid #ffe58a;
+    border-radius: 30px;
+    color: #fff4c2;
+    background: rgba(30,20,20,.8);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255,215,100,.3);
+    transition: .3s;
+}
+
+#start-button:hover {
+    background: #a66b22;
+    box-shadow: 0 0 35px rgba(255,215,100,.7);
+}
+
+/* REPRODUCTOR YOUTUBE */
+#music-container {
+    position: fixed;
+    z-index: 30;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #111;
+}
+
+#youtube-music {
+    display: block;
+    width: 320px;
+    height: 200px;
+    border: none;
+}
+
+/* MÓVILES */
+@media (max-width: 600px) {
+    .field {
+        height: 48%;
+    }
+
+    #music-container,
+    #youtube-music {
+        width: 280px;
+        height: 200px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene">
+
+    <div class="sunlight"></div>
+
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="hill one"></div>
+    <div class="hill two"></div>
+
+    <div class="field" id="field"></div>
+
+</div>
+
+<button id="start-button" onclick="startScene()">
+    🌷 Comenzar
+</button>
+
+<!-- REPRODUCTOR DE YOUTUBE -->
+<div id="music-container">
+    <iframe
+        id="youtube-music"
+        src="https://www.youtube.com/embed/Qkt-2YhINIw?playsinline=1"
+        title="Música de fondo"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+</div>
+
+<script>
+const field = document.getElementById("field");
+const sparkles = document.getElementById("sparkles");
+
+/* CREAR 110 TULIPANES */
+for (let i = 0; i < 110; i++) {
+
+    const tulip = document.createElement("div");
+    tulip.className = "tulip";
+
+    const stem = document.createElement("div");
+    stem.className = "stem";
+
+    const leaf1 = document.createElement("div");
+    leaf1.className = "leaf";
+
+    const leaf2 = document.createElement("div");
+    leaf2.className = "leaf right";
+
+    const flower = document.createElement("div");
+    flower.className = "flower";
+
+    const left = document.createElement("div");
+    left.className = "petal left";
+
+    const center = document.createElement("div");
+    center.className = "petal center";
+
+    const right = document.createElement("div");
+    right.className = "petal right";
+
+    flower.append(left, center, right);
+    tulip.append(stem, leaf1, leaf2, flower);
+
+    tulip.style.left = Math.random() * 100 + "%";
+    tulip.style.transform = `scale(${0.55 + Math.random() * 0.9})`;
+    tulip.style.animationDuration = (3 + Math.random() * 4) + "s";
+    tulip.style.animationDelay = Math.random() * 3 + "s";
+    tulip.style.zIndex = Math.floor(Math.random() * 10);
+
+    field.appendChild(tulip);
+}
+
+/* CREAR 65 DESTELLOS */
+for (let i = 0; i < 65; i++) {
+
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+
+    sparkle.style.left = Math.random() * 100 + "%";
+    sparkle.style.top = Math.random() * 85 + "%";
+    sparkle.style.animationDelay = Math.random() * 4 + "s";
+    sparkle.style.animationDuration = (2 + Math.random() * 4) + "s";
+
+    sparkles.appendChild(sparkle);
+}
+
+/* MOSTRAR PAISAJE */
+function startScene() {
+
+    const scene = document.getElementById("scene");
+    const button = document.getElementById("start-button");
+
+    if (!scene || !button) {
+        console.error("No se encontraron los elementos");
+        return;
+    }
+
+    scene.classList.add("show");
+    button.style.display = "none";
+}
+</script>
+
+</body>
+</html>
